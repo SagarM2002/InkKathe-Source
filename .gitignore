@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+src-tauri/target/
+src-tauri/gen/
+*.msi
+*.exe
+*.dmg
+
+# Upgrade backups
+.inkkathe-upgrades/
+.take-one-upgrade-backups/
+.upgrade-backups/
+upgrade-backups/
+backup-before-*/
+backup-*/
+backups/
+upgrade-*.mjs
+fix-*.mjs
+*.navigation-backup
+*.v0171-backup
+*.backup
+*-backup
+*.bak
+
+# Local development tools
+.github/modernize/
+.vscode/
+.idea/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal screenplay projects
+*.inkkathe
+*.takeone
+
+# Temporary files
+*.tmp
+*.zip

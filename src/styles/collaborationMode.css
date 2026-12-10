@@ -1,0 +1,85 @@
+.collab-mode-root {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.collab-mode-toolbar {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 8px 16px;
+
+  background: #141518;
+
+  border-bottom: 1px solid #30333a;
+
+  flex-shrink: 0;
+}
+
+.collab-mode-button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 15px;
+
+  background: transparent;
+
+  color: #9297a2;
+
+  border: 1px solid transparent;
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: 150ms ease;
+}
+
+.collab-mode-button:hover {
+  background: #25272b;
+  color: #eceef2;
+}
+
+.collab-mode-button.active {
+  background: #292a2e;
+
+  color: #d1b581;
+
+  border-color: #414047;
+}
+
+.collab-mode-caption {
+  margin-left: auto;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 1.6px;
+
+  color: #777d87;
+}
+
+.collab-mode-content {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}

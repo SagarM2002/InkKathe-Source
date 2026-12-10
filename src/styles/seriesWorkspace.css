@@ -1,0 +1,712 @@
+
+.series-hub {
+  --series-bg: #191a1c;
+  --series-panel: #212224;
+  --series-input: #191a1c;
+  --series-border: #363739;
+  --series-text: #e7e5e0;
+  --series-muted: #98999e;
+  --series-gold: #cbb18a;
+
+  height: 100vh;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--series-bg);
+  color: var(--series-text);
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    "Noto Sans Kannada",
+    sans-serif;
+
+  overflow: hidden;
+}
+
+.series-hub * {
+  box-sizing: border-box;
+}
+
+.series-hub button {
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.series-hub button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.series-topbar {
+  height: 66px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 24px;
+
+  background: var(--series-panel);
+  border-bottom: 1px solid var(--series-border);
+}
+
+.series-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 13px;
+  color: var(--series-muted);
+}
+
+.series-breadcrumb span {
+  opacity: 0.5;
+}
+
+.series-spacer {
+  flex: 1;
+}
+
+.series-save-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #8fae89;
+}
+
+.series-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: 1px solid transparent;
+  border-radius: 5px;
+
+  background: transparent;
+  color: var(--series-muted);
+}
+
+.series-icon-button:hover {
+  background: var(--series-border);
+  color: var(--series-text);
+}
+
+.series-primary,
+.series-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 38px;
+  padding: 9px 15px;
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.series-primary {
+  color: #232019;
+  background: var(--series-gold);
+  border: 1px solid var(--series-gold);
+}
+
+.series-secondary {
+  color: var(--series-text);
+  background: var(--series-panel);
+  border: 1px solid var(--series-border);
+}
+
+.series-primary:hover,
+.series-secondary:hover {
+  filter: brightness(1.08);
+}
+
+.series-layout {
+  flex: 1;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.series-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  overflow: auto;
+
+  padding: 24px 15px;
+
+  background: var(--series-panel);
+  border-right: 1px solid var(--series-border);
+}
+
+.series-sidebar-title {
+  padding: 8px 9px 18px;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+
+  color: var(--series-muted);
+}
+
+.series-master-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 11px;
+
+  padding: 13px 10px;
+
+  width: 100%;
+
+  background: transparent;
+  border: 1px solid var(--series-border);
+  border-radius: 6px;
+
+  color: var(--series-gold);
+  white-space: normal;
+}
+
+.series-master-button span {
+  flex: 1;
+}
+
+.series-master-button strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.series-master-button small {
+  display: block;
+  font-size: 10px;
+  margin-top: 5px;
+  line-height: 1.5;
+  color: var(--series-muted);
+}
+
+.series-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 22px;
+  padding: 0 8px;
+
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--series-muted);
+}
+
+.series-season-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  padding: 14px 11px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--series-muted);
+  text-align: left;
+  white-space: normal;
+}
+
+.series-season-link > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.series-season-link strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--series-text);
+  overflow-wrap: anywhere;
+}
+
+.series-season-link small {
+  display: block;
+  margin-top: 5px;
+}
+
+.series-season-link > span {
+  font-size: 10px;
+  color: var(--series-muted);
+}
+
+.series-season-link.active {
+  border-color: var(--series-border);
+  border-left: 2px solid var(--series-gold);
+
+  background: color-mix(
+    in srgb,
+    var(--series-gold) 9%,
+    var(--series-panel)
+  );
+
+  color: var(--series-gold);
+}
+
+.series-add-button {
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px dashed var(--series-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--series-muted);
+}
+
+.series-sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: auto;
+  padding: 16px 10px 0;
+
+  font-size: 12px;
+  color: var(--series-muted);
+}
+
+.series-online-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #8fae89;
+}
+
+.series-main {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+
+  padding: 35px clamp(20px, 5vw, 75px);
+}
+
+.series-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 16px 0 34px;
+
+  border-bottom: 1px solid var(--series-border);
+}
+
+.series-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--series-gold);
+  margin-bottom: 10px;
+}
+
+.series-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.series-hero p {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--series-muted);
+}
+
+.series-hero-icon {
+  flex-shrink: 0;
+  color: var(--series-gold);
+  opacity: 0.65;
+}
+
+.series-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+.series-stats > div {
+  padding: 20px;
+
+  background: var(--series-panel);
+  border: 1px solid var(--series-border);
+  border-radius: 7px;
+}
+
+.series-stats small {
+  display: block;
+  font-size: 12px;
+  color: var(--series-muted);
+}
+
+.series-stats strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 29px;
+  font-weight: 500;
+}
+
+.series-total-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin: 15px 0 35px;
+
+  color: var(--series-muted);
+  font-size: 12px;
+}
+
+.series-season-details,
+.series-episode-details {
+  padding: 25px;
+
+  border: 1px solid var(--series-border);
+  border-radius: 8px;
+
+  background: var(--series-panel);
+  margin-bottom: 28px;
+}
+
+.series-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.series-heading-row > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.series-heading-row h2 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.series-action-group {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.series-hub label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--series-muted);
+
+  margin-bottom: 20px;
+}
+
+.series-hub label > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.series-hub input,
+.series-hub textarea,
+.series-hub select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  background: var(--series-input);
+  border: 1px solid var(--series-border);
+  border-radius: 5px;
+
+  color: var(--series-text);
+
+  padding: 11px 12px;
+
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.series-hub textarea {
+  resize: vertical;
+}
+
+.series-hub input:focus,
+.series-hub textarea:focus,
+.series-hub select:focus {
+  border-color: var(--series-gold);
+  outline: 1px solid var(--series-gold);
+}
+
+.series-hub input.series-season-title {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  border: 0;
+  border-bottom: 1px solid var(--series-border);
+  border-radius: 0;
+  background: transparent;
+  padding-left: 0;
+}
+
+.series-episodes {
+  margin-bottom: 30px;
+}
+
+.series-hub .series-search {
+  max-width: 300px;
+  margin-bottom: 18px;
+}
+
+.series-episode-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px;
+  margin-bottom: 9px;
+
+  background: var(--series-panel);
+  border: 1px solid var(--series-border);
+  border-radius: 7px;
+}
+
+.series-episode-card.active {
+  border-color: var(--series-gold);
+}
+
+.series-episode-main {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+
+  min-width: 0;
+  flex: 1;
+
+  padding: 9px;
+  background: transparent;
+  color: var(--series-text);
+
+  text-align: left;
+  white-space: normal;
+}
+
+.series-episode-number {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  color: var(--series-gold);
+  white-space: nowrap;
+}
+
+.series-episode-main > svg {
+  flex-shrink: 0;
+  color: var(--series-gold);
+}
+
+.series-episode-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.series-episode-info strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.series-episode-info small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--series-muted);
+}
+
+.series-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+
+  font-size: 10px;
+  border: 1px solid var(--series-border);
+  border-radius: 5px;
+
+  color: var(--series-muted);
+  white-space: nowrap;
+}
+
+.series-status.completed {
+  color: #97b992;
+  border-color: #4c6047;
+  background: #28392a;
+}
+
+.series-episode-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.series-episode-details > input {
+  margin-bottom: 25px;
+}
+
+.series-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.series-delete-area {
+  border-top: 1px solid var(--series-border);
+
+  margin-top: 25px;
+  padding-top: 20px;
+}
+
+.series-hub .series-danger {
+  color: #df9191;
+}
+
+.series-warning {
+  padding: 18px;
+
+  border: 1px solid #805151;
+  border-radius: 6px;
+
+  background: color-mix(
+    in srgb,
+    #805151 12%,
+    var(--series-panel)
+  );
+}
+
+.series-warning p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0 18px;
+}
+
+.series-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+  padding: 45px 24px;
+
+  border: 1px dashed var(--series-border);
+  border-radius: 8px;
+
+  color: var(--series-muted);
+  text-align: center;
+}
+
+.series-empty svg {
+  color: var(--series-gold);
+}
+
+.series-empty h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--series-text);
+}
+
+.series-empty p {
+  font-size: 13px;
+}
+
+/* Light appearance */
+
+[data-theme="light"] .series-hub,
+.light-theme .series-hub,
+.theme-light .series-hub {
+  --series-bg: #eeede9;
+  --series-panel: #faf9f6;
+  --series-input: #ffffff;
+  --series-border: #d8d5cf;
+  --series-text: #292824;
+  --series-muted: #746f66;
+  --series-gold: #94754b;
+}
+
+[data-theme="light"] .series-primary,
+.light-theme .series-primary,
+.theme-light .series-primary {
+  color: #ffffff;
+}
+
+@media (max-width: 1100px) {
+  .series-layout {
+    grid-template-columns:
+      220px minmax(0, 1fr);
+  }
+
+  .series-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .series-status {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .series-layout {
+    grid-template-columns:
+      175px minmax(0, 1fr);
+  }
+
+  .series-main {
+    padding: 20px;
+  }
+
+  .series-save-state,
+  .series-hero-icon {
+    display: none;
+  }
+
+  .series-episode-card {
+    flex-wrap: wrap;
+  }
+
+  .series-episode-actions {
+    margin-left: auto;
+  }
+
+  .series-field-grid {
+    grid-template-columns: 1fr;
+  }
+}

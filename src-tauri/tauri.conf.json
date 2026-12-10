@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "InkKathe",
+  "version": "1.1.0",
+  "identifier": "studio.takeone.writer",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "InkKathe | Writing Studio",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 850,
+        "minHeight": 600,
+        "center": true,
+        "maximized": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "msi"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "publisher": "Sagar Manjunatha",
+    "category": "Productivity",
+    "shortDescription": "Professional Screenwriting Studio",
+    "longDescription": "InkKathe is an offline-first multilingual writing studio for screenwriters and filmmakers.",
+    "fileAssociations": [
+      {
+        "ext": [
+          "inkkathe"
+        ],
+        "name": "InkKathe.Project",
+        "description": "InkKathe Screenplay Project",
+        "role": "Editor",
+        "mimeType": "application/x-inkkathe"
+      },
+      {
+        "ext": [
+          "takeone"
+        ],
+        "name": "InkKathe.LegacyProject",
+        "description": "Legacy Take One Screenplay Project",
+        "role": "Editor",
+        "mimeType": "application/x-takeone"
+      }
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    },
+    "resources": {
+      "../INKKATHE-USER-GUIDE.txt": "INKKATHE-USER-GUIDE.txt"
+    }
+  }
+}

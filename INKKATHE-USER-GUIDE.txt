@@ -1,0 +1,90 @@
+INKKATHE WRITING STUDIO
+Version 1.0.0 Beta
+Created by Sagar Manjunatha
+
+GETTING STARTED
+
+1. Open InkKathe from the Windows Start menu.
+2. Create a new project.
+3. Choose Short film, Feature film, Web series
+   or Instagram series.
+4. Develop your idea, characters and story.
+5. Open the Screenplay module to start writing.
+
+MULTILINGUAL WRITING
+
+Select English, Kannada, Hindi, Tamil or Telugu
+from the screenplay language toolbar.
+
+When automatic phonetic typing is enabled,
+eligible Roman-script words are converted
+when you press Space.
+
+Ctrl+Shift+Space converts the previous word
+in supported screenplay elements.
+
+Always review converted words for accuracy.
+
+SAVING YOUR WORK
+
+InkKathe automatically saves your workspace.
+Ctrl+S requests an immediate workspace save.
+Ctrl+Shift+S opens Save As.
+
+Save As creates a portable .inkkathe copy.
+It does not change the automatic workspace location.
+Keep important copies in a separate folder or drive.
+
+EXPORTING
+
+Choose Export inside a project.
+Select the required screenplay format.
+
+Supported export choices:
+- PDF
+- DOCX
+- Final Draft FDX
+- Fountain
+- Open Screenplay XML
+- Scrite-compatible SPMD interchange
+- Rich Text RTF
+- HTML
+- Plain Text TXT
+- InkKathe project
+
+For PDF, choose Save as PDF or Microsoft Print
+to PDF and select the desired destination.
+
+Editable document formats use Save As.
+Compatibility and formatting can vary among editors.
+
+COLLABORATION
+
+For offline collaboration, share an .inkkathe
+copy with your co-writer. Use Co-writer Review
+to compare the original and revised drafts.
+
+Live collaboration requires compatible server
+software and a reachable network connection.
+It is not a hosted cloud service.
+
+DATA RECOVERY
+
+The desktop application maintains recent
+workspace recovery snapshots.
+
+Wait for the saved indicator before closing.
+Automatic recovery does not replace regular backups.
+
+REFERENCE LIBRARY
+
+Reference screenplays are provided for study.
+Observe the original creators' rights.
+
+BETA NOTICE
+
+This is an early release for independent writers.
+Please report issues and retain screenplay backups.
+
+For the full user manual, open the Help Centre
+from the InkKathe dashboard.

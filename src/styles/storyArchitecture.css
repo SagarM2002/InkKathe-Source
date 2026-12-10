@@ -1,0 +1,570 @@
+
+.architecture {
+  --arch-bg: #18191b;
+  --arch-panel: #212224;
+  --arch-input: #191a1c;
+  --arch-border: #353638;
+  --arch-text: #e5e3df;
+  --arch-muted: #999b9f;
+  --arch-accent: #cbb18a;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+
+  box-sizing: border-box;
+
+  padding: 36px clamp(20px, 4vw, 64px);
+  background: var(--arch-bg);
+  color: var(--arch-text);
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    "Noto Sans Kannada",
+    sans-serif;
+}
+
+.architecture * {
+  box-sizing: border-box;
+}
+
+.architecture h1,
+.architecture h2,
+.architecture h3,
+.architecture p {
+  margin: 0;
+}
+
+.architecture-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.architecture-eyebrow {
+  color: var(--arch-accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.architecture-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.architecture-heading p {
+  color: var(--arch-muted);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.architecture-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  border: 1px solid var(--arch-border);
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: var(--arch-accent);
+  font-size: 13px;
+}
+
+.architecture-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.architecture-stats > div {
+  background: var(--arch-panel);
+  border: 1px solid var(--arch-border);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.architecture-stats small {
+  display: block;
+  color: var(--arch-muted);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.architecture-stats strong {
+  display: block;
+  font-weight: 500;
+  font-size: 29px;
+  font-variant-numeric: tabular-nums;
+}
+
+.architecture-stats strong span {
+  font-size: 14px;
+  color: var(--arch-muted);
+}
+
+.architecture-progress {
+  height: 4px;
+  margin-top: 12px;
+  background: var(--arch-border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.architecture-progress > div {
+  height: 100%;
+  background: var(--arch-accent);
+  transition: width 180ms ease;
+}
+
+.architecture-section {
+  padding-bottom: 26px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--arch-border);
+}
+
+.architecture h2 {
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.architecture-muted {
+  color: var(--arch-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.architecture-formats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.architecture button {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--arch-text);
+  cursor: pointer;
+  border: 1px solid var(--arch-border);
+  background: var(--arch-panel);
+  border-radius: 5px;
+  padding: 9px 13px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.architecture button:hover {
+  border-color: var(--arch-accent);
+}
+
+.architecture button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.architecture-format {
+  flex-direction: column;
+  text-align: left;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  min-height: 135px;
+  padding: 18px !important;
+}
+
+.architecture-format svg {
+  color: var(--arch-accent);
+  margin-bottom: 8px;
+}
+
+.architecture-format strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.architecture-format small {
+  color: var(--arch-muted);
+  line-height: 1.5;
+  font-size: 12px;
+}
+
+.architecture-format.active {
+  border-color: var(--arch-accent);
+  background: color-mix(
+    in srgb,
+    var(--arch-accent) 9%,
+    var(--arch-panel)
+  );
+}
+
+.architecture label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--arch-muted);
+}
+
+.architecture input:not([type="checkbox"]),
+.architecture textarea,
+.architecture select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--arch-border);
+  background: var(--arch-input);
+  color: var(--arch-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.architecture textarea {
+  resize: vertical;
+}
+
+.architecture input:focus,
+.architecture textarea:focus,
+.architecture select:focus {
+  outline: 1px solid var(--arch-accent);
+  border-color: var(--arch-accent);
+}
+
+.architecture-template-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.architecture-template-row label {
+  flex: 1;
+}
+
+.architecture .architecture-primary {
+  color: #211c14;
+  background: var(--arch-accent);
+  border-color: var(--arch-accent);
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.architecture-foundation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.architecture-duration {
+  max-width: 220px;
+  margin: 20px 0 10px;
+}
+
+.architecture-board {
+  display: grid;
+  grid-template-columns: minmax(210px, 285px) minmax(0, 1fr);
+  background: var(--arch-panel);
+  border: 1px solid var(--arch-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.architecture-beat-list {
+  border-right: 1px solid var(--arch-border);
+  padding: 16px;
+}
+
+.architecture-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.architecture-list-header h2 {
+  margin-bottom: 3px;
+}
+
+.architecture-list-header small {
+  color: var(--arch-muted);
+}
+
+.architecture-beat-item {
+  border: 1px solid var(--arch-border);
+  border-radius: 5px;
+  margin-bottom: 9px;
+  overflow: hidden;
+}
+
+.architecture-beat-item.selected {
+  border-color: var(--arch-accent);
+  background: color-mix(
+    in srgb,
+    var(--arch-accent) 8%,
+    var(--arch-panel)
+  );
+}
+
+.architecture .architecture-beat-select {
+  display: grid;
+  grid-template-columns: 26px 1fr 16px;
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 13px 10px;
+}
+
+.architecture-beat-select strong {
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.architecture-beat-select small {
+  display: block;
+  font-size: 10px;
+  color: var(--arch-muted);
+  margin-top: 5px;
+}
+
+.architecture-beat-select svg,
+.architecture-number {
+  color: var(--arch-accent);
+}
+
+.architecture-number {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.architecture-reorder {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 8px 7px;
+  gap: 4px;
+}
+
+.architecture-reorder button {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+}
+
+.architecture .architecture-add {
+  width: 100%;
+  border-style: dashed;
+  margin-top: 10px;
+  color: var(--arch-accent);
+}
+
+.architecture-beat-editor {
+  min-width: 0;
+  padding: 28px;
+}
+
+.architecture input.architecture-beat-title {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  border: 0;
+  border-bottom: 1px solid var(--arch-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 5px 0 14px;
+  margin-bottom: 22px;
+}
+
+.architecture-beat-editor > label {
+  margin-bottom: 20px;
+}
+
+.architecture-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.architecture-writing {
+  min-height: 200px;
+}
+
+.architecture-scene-links {
+  margin: 24px 0;
+}
+
+.architecture-scene-links h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.architecture-scene {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--arch-border);
+}
+
+.architecture-scene label {
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--arch-text);
+  overflow-wrap: anywhere;
+}
+
+.architecture-scene input[type="checkbox"] {
+  accent-color: var(--arch-accent);
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}
+
+.architecture-scene button {
+  background: transparent;
+  padding: 5px 8px;
+}
+
+.architecture-warning {
+  border: 1px solid #927447;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 16px;
+  background: color-mix(
+    in srgb,
+    #927447 9%,
+    var(--arch-panel)
+  );
+}
+
+.architecture-warning p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0;
+  color: var(--arch-text);
+}
+
+.architecture-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.architecture .architecture-danger {
+  background: transparent;
+  color: #e19393;
+  border-color: #785050;
+}
+
+.architecture-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  gap: 14px;
+  text-align: center;
+  color: var(--arch-muted);
+}
+
+.architecture-empty h2 {
+  color: var(--arch-text);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.architecture-footer {
+  padding: 24px 0 8px;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--arch-muted);
+}
+
+/* Light theme */
+
+[data-theme="light"] .architecture,
+.light-theme .architecture,
+.architecture:where(.theme-light *) {
+  --arch-bg: #eeede9;
+  --arch-panel: #faf9f6;
+  --arch-input: #ffffff;
+  --arch-border: #d8d5ce;
+  --arch-text: #292824;
+  --arch-muted: #716e66;
+  --arch-accent: #94754b;
+}
+
+[data-theme="light"]
+  .architecture .architecture-primary,
+.light-theme
+  .architecture .architecture-primary,
+.theme-light
+  .architecture .architecture-primary {
+  color: #ffffff;
+}
+
+@media (max-width: 1050px) {
+  .architecture-stats,
+  .architecture-formats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .architecture-heading,
+  .architecture-template-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .architecture-board,
+  .architecture-foundation,
+  .architecture-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .architecture-beat-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--arch-border);
+  }
+
+  .architecture {
+    padding: 18px;
+  }
+
+  .architecture-beat-editor {
+    padding: 18px;
+  }
+}

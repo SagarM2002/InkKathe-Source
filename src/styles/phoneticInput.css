@@ -1,0 +1,301 @@
+
+.to-phonetic-trigger {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.to-phonetic-trigger:hover {
+  background: rgba(128,128,128,.12);
+}
+
+.to-phonetic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15000;
+  background: #0009;
+  backdrop-filter: blur(3px);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.to-phonetic-panel {
+  width: min(680px,100%);
+  max-height: 90vh;
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: 0 24px 70px #0005;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.to-phonetic-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.to-phonetic-panel > header > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.to-phonetic-panel > header svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.to-phonetic-panel h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.to-phonetic-panel header p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.to-phonetic-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.to-language-list {
+  display: grid;
+  grid-template-columns:
+    repeat(5,minmax(0,1fr));
+  gap: 7px;
+  margin-bottom: 28px;
+}
+
+.to-language-list button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 5px;
+  white-space: normal;
+}
+
+.to-language-list strong {
+  font-size: 16px;
+  font-weight: 500;
+  font-family:
+    "Noto Sans Kannada",
+    "Noto Sans Devanagari",
+    "Noto Sans Tamil",
+    "Noto Sans Telugu",
+    sans-serif;
+}
+
+.to-language-list small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.to-language-list button.selected {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(190,157,101,.12);
+}
+
+.to-phonetic-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.to-roman-input {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: var(--bg);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-family: "Courier Prime",monospace;
+  font-size: 17px;
+  outline: none;
+}
+
+.to-roman-input:focus {
+  border-color: var(--accent);
+}
+
+.to-phonetic-arrow {
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+  margin: 15px 0;
+}
+
+.to-transliterated-preview {
+  background: #fff;
+  color: #1b1b1b;
+  border: 1px solid #dedbd5;
+  min-height: 95px;
+  padding: 19px;
+  border-radius: 7px;
+  font-size: 26px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.to-transliterated-preview .placeholder {
+  color: #999;
+}
+
+.to-phonetic-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.to-phonetic-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.to-phonetic-options input {
+  accent-color: var(--accent);
+}
+
+.to-phonetic-options button {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.to-phonetic-map {
+  margin-top: 20px;
+  max-height: 250px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.to-phonetic-map table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-family:
+    "Noto Sans Kannada",
+    "Noto Sans Devanagari",
+    "Noto Sans Tamil",
+    "Noto Sans Telugu",
+    sans-serif;
+}
+
+.to-phonetic-map th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  padding: 11px;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+
+.to-phonetic-map td {
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  padding: 8px;
+}
+
+.to-phonetic-map td button {
+  font-family: "Courier Prime",monospace;
+  font-size: 13px;
+  color: var(--accent);
+  width: 100%;
+}
+
+.to-phonetic-tip {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 13px;
+  margin-top: 20px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.to-phonetic-error {
+  color: #d36f68;
+  font-size: 12px;
+  margin-top: 13px;
+}
+
+.to-phonetic-panel footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 17px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.to-phonetic-panel footer small {
+  color: var(--muted);
+  flex: 1;
+}
+
+.to-phonetic-panel button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.live-editor {
+  font-family:
+    "Courier Prime",
+    "Noto Sans Kannada",
+    "Noto Sans Devanagari",
+    "Noto Sans Tamil",
+    "Noto Sans Telugu",
+    "Nirmala UI",
+    monospace;
+}
+
+@media (max-width:600px) {
+  .to-language-list {
+    grid-template-columns:
+      repeat(3,minmax(0,1fr));
+  }
+
+  .to-phonetic-panel footer {
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  .to-phonetic-overlay,
+  .to-phonetic-trigger {
+    display: none !important;
+  }
+}

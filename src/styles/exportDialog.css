@@ -1,0 +1,388 @@
+.export-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.export-dialog {
+  width: 720px;
+  max-width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: #18191d;
+  color: #ececf0;
+  border: 1px solid #34353d;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px #0007;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.export-header {
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #303139;
+}
+
+.export-header-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid #393b45;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #25262e;
+  color: #c6c9d3;
+}
+
+.export-heading {
+  flex: 1;
+}
+
+.export-eyebrow {
+  color: #9396a2;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.export-heading h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 4px 0 0;
+  letter-spacing: -0.5px;
+}
+
+.export-close {
+  border: none;
+  background: transparent;
+  color: #9699a5;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.export-close:hover {
+  color: white;
+}
+
+.export-project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 24px;
+  background: #202127;
+  border-bottom: 1px solid #303139;
+}
+
+.export-project strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.export-project small {
+  color: #9295a1;
+  font-size: 11px;
+}
+
+.export-local-badge {
+  background: #26352f;
+  color: #a3ccaf;
+  border: 1px solid #385044;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.export-body {
+  overflow-y: auto;
+  padding: 0 24px;
+}
+
+.export-section {
+  padding: 20px 0;
+  border-bottom: 1px solid #303139;
+}
+
+.export-section-title {
+  margin-bottom: 13px;
+  color: #9699a5;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.export-formats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.export-format {
+  min-height: 105px;
+  padding: 13px 5px;
+  border: 1px solid #373841;
+  border-radius: 7px;
+  background: #212228;
+  color: #bfc1cc;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  transition:
+    background 120ms,
+    border-color 120ms;
+}
+
+.export-format:hover {
+  background: #292b34;
+}
+
+.export-format.active {
+  background: #263247;
+  border-color: #6c91ce;
+  color: #e1eaff;
+}
+
+.export-format strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.export-format small {
+  font-size: 9px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.export-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.export-fields label,
+.export-watermark {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #bdc0ca;
+  font-size: 12px;
+}
+
+.export-fields select,
+.export-watermark input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  background: #22232a;
+  border: 1px solid #3a3c46;
+  border-radius: 5px;
+  padding: 0 11px;
+  color: #ececf0;
+  font-size: 12px;
+  outline: none;
+}
+
+.export-fields select:focus,
+.export-watermark input:focus {
+  border-color: #6489c7;
+}
+
+.export-checkboxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.export-checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #c4c6d0;
+}
+
+.export-checkboxes input {
+  width: 15px;
+  height: 15px;
+  accent-color: #6289c9;
+}
+
+.export-help {
+  display: block;
+  color: #8f919d;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.export-language-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #202c29;
+  border: 1px solid #344840;
+  color: #b8d5c4;
+  padding: 13px;
+  border-radius: 6px;
+  margin: 18px 0;
+}
+
+.export-language-note svg {
+  flex-shrink: 0;
+}
+
+.export-language-note strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.export-language-note p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #99b3a5;
+}
+
+.export-language-note small {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  color: #99b3a5;
+}
+
+.export-feedback {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.export-feedback.error {
+  background: #392426;
+  color: #efb0ad;
+  border: 1px solid #684043;
+}
+
+.export-feedback.success {
+  background: #22382e;
+  color: #b1d8bf;
+  border: 1px solid #385944;
+}
+
+.export-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 17px 24px;
+  gap: 10px;
+  border-top: 1px solid #303139;
+  background: #1c1d22;
+}
+
+.export-footer small {
+  margin-right: auto;
+  color: #858894;
+  font-size: 10px;
+}
+
+.export-cancel,
+.export-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.export-cancel {
+  border: 1px solid #41434d;
+  background: transparent;
+  color: #c4c6d0;
+}
+
+.export-confirm {
+  background: #4169a8;
+  border: 1px solid #527aba;
+  color: white;
+}
+
+.export-confirm:hover {
+  background: #507bbd;
+}
+
+.export-dialog button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.export-dialog button:focus-visible {
+  outline: 2px solid #91b2e8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 650px) {
+  .export-overlay {
+    padding: 12px;
+  }
+
+  .export-formats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .export-header,
+  .export-footer,
+  .export-project {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .export-body {
+    padding: 0 16px;
+  }
+
+  .export-footer small {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .export-fields,
+  .export-checkboxes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .export-overlay {
+    display: none !important;
+  }
+}

@@ -1,0 +1,376 @@
+.inkkathe-brand-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  object-fit: contain;
+  border-radius: 9px;
+  display: block;
+}
+
+.ik-library-dialog {
+  position: fixed;
+  width: min(1320px, 94vw);
+  height: 90vh;
+  max-width: 94vw;
+  max-height: 90vh;
+  padding: 0;
+  margin: auto;
+  inset: 0;
+  border: 1px solid var(--line, #d4d1ca);
+  border-radius: 14px;
+  color: var(--text, inherit);
+  background: var(--bg, #f0eeea);
+  overflow: hidden;
+  box-shadow: 0 24px 90px #0005;
+}
+
+.ik-library-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ik-library-dialog::backdrop {
+  background: rgba(0, 0, 0, .55);
+  backdrop-filter: blur(6px);
+}
+
+.ik-library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 14px 28px;
+  background: var(--panel, #fff);
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.ik-library-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ik-library-brand img {
+  height: 42px;
+  width: 42px;
+  border-radius: 9px;
+}
+
+.ik-library-brand strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  letter-spacing: -.5px;
+}
+
+.ik-library-brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.ik-library-content {
+  flex: 1;
+  overflow: auto;
+  padding: 36px 45px;
+}
+
+.ik-library-eyebrow {
+  color: var(--accent);
+  letter-spacing: 2.8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ik-library-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 400;
+  margin: 15px 0;
+  letter-spacing: -1.7px;
+}
+
+.ik-library-intro {
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ik-library-collection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 25px;
+  padding-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.ik-library-collection-head h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.ik-library-collection-head input {
+  background: var(--panel);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 11px 15px;
+  width: 230px;
+  max-width: 100%;
+  font-size: 13px;
+}
+
+.ik-film-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.ik-film-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ik-poster {
+  padding: 0;
+  width: 100%;
+  background: #161616;
+  border: 0;
+  aspect-ratio: 3 / 4;
+  display: block;
+  overflow: hidden;
+}
+
+.ik-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ik-film-info {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 10px;
+  flex: 1;
+}
+
+.ik-film-genre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .8px;
+}
+
+.ik-film-info h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.ik-original-title {
+  font-family: "Noto Sans Kannada", sans-serif;
+  font-size: 15px;
+}
+
+.ik-film-info small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ik-film-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.ik-film-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ik-film-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ik-read-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 12px;
+  background: #8b6c43;
+  color: #fff;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.ik-film-draft {
+  text-align: center;
+}
+
+.ik-library-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 35px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.ik-library-footer strong {
+  font-size: 13px;
+}
+
+.ik-library-footer p {
+  font-size: 12px;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+
+.ik-reader {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ik-reader-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.ik-reader-heading {
+  min-width: 0;
+}
+
+.ik-reader-heading strong {
+  display: block;
+  font-size: 14px;
+}
+
+.ik-reader-heading small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.ik-reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  font-size: 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.ik-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ik-tool:disabled {
+  cursor: default;
+  opacity: .35;
+}
+
+.ik-reader-toolbar select {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: inherit;
+  padding: 7px;
+}
+
+.ik-reader-separator {
+  width: 1px;
+  height: 22px;
+  background: var(--line);
+  margin: 0 5px;
+}
+
+.ik-pdf-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  background: #777674;
+  color: #fff;
+}
+
+.ik-pdf-scroll canvas {
+  background: #fff;
+  margin: 0 auto;
+  box-shadow: 0 4px 24px #0003;
+}
+
+.ik-error {
+  padding: 20px;
+  background: #fff;
+  color: #a12222;
+  border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+  .ik-library-content {
+    padding: 24px;
+  }
+
+  .ik-film-grid {
+    grid-template-columns:
+      repeat(auto-fit, minmax(190px, 1fr));
+  }
+}
+
+@media print {
+  .ik-library-dialog {
+    display: none !important;
+  }
+}

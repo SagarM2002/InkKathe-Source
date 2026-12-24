@@ -18,6 +18,11 @@ use workspace_storage::{
     save_workspace_snapshot,
     load_workspace_snapshot,
     save_export_file,
+    save_linked_project_as,
+    write_linked_project,
+    workspace_recovery_path,
+    choose_project_folder,
+    reveal_project_folder,
 };
 
 use std::sync::atomic::{
@@ -26,6 +31,41 @@ use std::sync::atomic::{
 };
 
 use serde::Serialize;
+
+// Only bundled film IDs are accepted; never launch a caller-supplied URL.
+#[tauri::command]
+fn open_reference_video(film_id: String) -> Result<(), String> {
+    let url = match film_id.as_str() {
+        "we-were-stupid" => "https://youtu.be/JTQ7n0LBeFk",
+        "bottu" => "https://youtu.be/1aXHJCyw1XY",
+        "ale-moodadhe" => "https://youtu.be/ClPPRYXPd_I",
+        "presence" => "https://youtu.be/lSfA0BirWaE",
+        _ => return Err("Unknown reference film".into()),
+    };
+
+    #[cfg(target_os = "windows")]
+    let result = {
+        use std::os::windows::process::CommandExt;
+        std::process::Command::new("rundll32.exe")
+            .args(["url.dll,FileProtocolHandler", url])
+            .creation_flags(0x08000000)
+            .spawn()
+    };
+    #[cfg(target_os = "macos")]
+    let result = std::process::Command::new("open").arg(url).spawn();
+    #[cfg(target_os = "linux")]
+    let result = std::process::Command::new("xdg-open").arg(url).spawn();
+
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
+    return Err("Opening external videos is not supported on this platform".into());
+
+    #[cfg(any(target_os = "windows", target_os = "macos", target_os = "linux"))]
+    result
+        .map(|_| ())
+        .map_err(|e| format!("Could not launch the default browser: {}", e))
+}
+
+
 
 #[derive(Default)]
 struct CloseGuard {
@@ -75,7 +115,7 @@ fn complete_close_request(
 
 use tauri::{Manager, State};
 
-const MAX_FILE_SIZE: u64 = 25 * 1024 * 1024;
+const MAX_FILE_SIZE: u64 = 64 * 1024 * 1024;
 
 #[derive(Default)]
 struct PendingFiles {
@@ -86,6 +126,8 @@ struct PendingFiles {
 struct OpenedProject {
     name: String,
     content: String,
+    path: String,
+    token: String,
 }
 
 fn supported_project(path: &Path) -> bool {
@@ -157,7 +199,7 @@ async fn take_pending_project(
 
     if metadata.len() > MAX_FILE_SIZE {
         return Err(
-            "Project exceeds the 25 MB import limit".into()
+            "Project exceeds the 64 MB import limit".into()
         );
     }
 
@@ -169,10 +211,11 @@ async fn take_pending_project(
 
     if bytes.len() as u64 > MAX_FILE_SIZE {
         return Err(
-            "Project exceeds the 25 MB import limit".into()
+            "Project exceeds the 64 MB import limit".into()
         );
     }
 
+    let token = workspace_storage::file_token(&bytes);
     let content = String::from_utf8(bytes)
         .map_err(|_| {
             "Project is not a valid UTF-8 file".to_string()
@@ -181,6 +224,8 @@ async fn take_pending_project(
     Ok(Some(OpenedProject {
         name,
         content,
+        path: path.to_string_lossy().into_owned(),
+        token,
     }))
 }
 
@@ -270,6 +315,13 @@ fn main() {
                 save_workspace_snapshot,
                 load_workspace_snapshot,
                 save_export_file,
+                open_reference_video,
+                save_linked_project_as,
+                write_linked_project,
+                workspace_recovery_path,
+                choose_project_folder,
+                reveal_project_folder,
+
                 enable_close_guard,
                 check_close_request,
                 complete_close_request

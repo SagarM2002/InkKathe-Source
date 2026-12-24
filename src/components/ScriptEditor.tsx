@@ -22,6 +22,7 @@ import type { CSSProperties } from "react";
 import {
   Schema,
   Fragment,
+  Slice,
 } from "prosemirror-model";
 
 import type {
@@ -527,30 +528,106 @@ function getKind(state: EditorState): ScreenplayKind {
   ) as ScreenplayKind;
 }
 
+// INKKATHE_DIRECT_ELEMENTS_V1
+function classifyPastedLines(text: string, knownNames: string[]) {
+  const lines = text.replace(/\r\n?/g, "\n").split("\n");
+  const names = new Set(knownNames.map(name => name.trim().normalize("NFC").toUpperCase()));
+  const result: { kind: ScreenplayKind; text: string }[] = [];
+  let speaking = false;
+  const isTransition = (s: string) =>
+    /^(?:FADE (?:IN|OUT)[:.]?|THE END|CUT TO BLACK\.?|INTERCUT:|[A-Z ]{0,40}TO:)$/i.test(s);
+  const isParenthetical = (s: string) => /^\([^()]+\)$/.test(s);
+  const isCue = (s: string, index: number) => {
+    const next = lines[index + 1]?.trim() || "";
+    if (/^@[^:]+$/u.test(s)) return true;
+    if (!next || isSceneHeading(next) || isTransition(next)) return false;
+    const name = s.replace(/\s*\([^)]+\)\s*$/, "").replace(/\s*\^$/, "").trim();
+    if (!name || name.length > 55 || /[?!:;,]/.test(name)) return false;
+    if (names.has(name.normalize("NFC").toUpperCase())) return true;
+    // A short uppercase Latin name followed by speech is the standard cue.
+    // For scripts without letter case, use the known cast or cue indentation.
+    const words = name.split(/\s+/u);
+    const uppercase = /\p{Lu}/u.test(name) && !/\p{Ll}/u.test(name);
+    const indented = /^\s{3,}|^\t/.test(lines[index]);
+    return words.length <= 4 &&
+      /^[\p{L}\p{M}\p{N}\u200C\u200D.'’& -]+$/u.test(name) &&
+      !/[.]$/.test(name) &&
+      (uppercase || (indented && !/\p{Ll}/u.test(name)));
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) { speaking = false; continue; }
+    let kind: ScreenplayKind;
+    if (isSceneHeading(line)) { kind = "Heading"; speaking = false; }
+    else if (isTransition(line)) { kind = "Transition"; speaking = false; }
+    else if (/^@?[^:]{1,55}:\s+.+$/u.test(line)) {
+      const colon = line.indexOf(":");
+      const cue = line.slice(0, colon).replace(/^@/, "").trim();
+      if (line.startsWith("@") || names.has(cue.normalize("NFC").toUpperCase()) ||
+          (/\p{Lu}/u.test(cue) && !/\p{Ll}/u.test(cue) && cue.split(/\s+/).length <= 4)) {
+        result.push({ kind: "Character", text: cue }, { kind: "Dialogue", text: line.slice(colon + 1).trim() });
+        speaking = true; continue;
+      }
+      kind = speaking ? "Dialogue" : "Action";
+    }
+    else if (isCue(line, i)) { kind = "Character"; speaking = true; }
+    else if (speaking && isParenthetical(line)) kind = "Parenthetical";
+    else if (speaking) kind = "Dialogue";
+    else kind = "Action";
+    result.push({ kind, text: kind === "Character" ? line.replace(/^@/, "") : line });
+  }
+  return result;
+}
+
 function setElement(kind: ScreenplayKind): Command {
   return (state, dispatch) => {
     const { $from } = state.selection;
-
-    if (
-      $from.parent.type !== schema.nodes.paragraph
-    ) {
-      return false;
+    const node = $from.parent;
+    if (node.type !== schema.nodes.paragraph) return false;
+    if (node.attrs.kind === kind) return true;
+    const pos = $from.before();
+    // A copied character cue and speech may be stored as one paragraph
+    // with a hard break. Split only on actual hard breaks, not visual wrapping.
+    const parts: PMNode[][] = [[]];
+    let active = 0;
+    let offset = 0;
+    let lineStart = 0;
+    node.forEach(child => {
+      if (child.type === schema.nodes.hard_break) {
+        if ($from.parentOffset > offset) {
+          active++;
+          lineStart = offset + child.nodeSize;
+        }
+        parts.push([]);
+      } else parts[parts.length - 1].push(child);
+      offset += child.nodeSize;
+    });
+    if (parts.length === 1) {
+      dispatch?.(state.tr.setNodeMarkup(pos, undefined, {
+        ...node.attrs, kind,
+      }).scrollIntoView());
+      return true;
     }
-
-    const transaction = state.tr.setNodeMarkup(
-      $from.before(),
-      undefined,
-      {
-        ...$from.parent.attrs,
-        kind,
-      }
+    const blocks = parts.map((content, i) =>
+      schema.nodes.paragraph.create({
+        ...node.attrs,
+        id: i === 0 ? node.attrs.id : uid(),
+        kind: i === active ? kind : node.attrs.kind,
+      }, Fragment.fromArray(content))
     );
-
-    dispatch?.(transaction.scrollIntoView());
-
+    if (dispatch) {
+      const tr = state.tr.replaceWith(pos, pos + node.nodeSize, blocks);
+      const start = pos + 1 + blocks.slice(0, active)
+        .reduce((sum, block) => sum + block.nodeSize, 0);
+      const cursor = start + Math.max(0, Math.min(
+        $from.parentOffset - lineStart, blocks[active].content.size
+      ));
+      dispatch(tr.setSelection(TextSelection.create(tr.doc, cursor)).scrollIntoView());
+    }
     return true;
   };
 }
+
 
 const handleEnter: Command = (state, dispatch) => {
   const transaction = state.tr;
@@ -1345,6 +1422,29 @@ export default function ScriptEditor({
           setCurrentWord(previousRoman(editor)?.word || "");
         },
 
+        handlePaste(editor, event, slice) {
+          const clipboard = event.clipboardData;
+          if (!clipboard) return false;
+          const html = clipboard.getData("text/html");
+          // Preserve native InkKathe clipboard blocks and their rich text.
+          if (/data-pm-slice\s*=/.test(html) && /data-kind\s*=/.test(html)) return false;
+          const plain = clipboard.getData("text/plain");
+          if (!/[^\s][\s\S]*[\r\n][\s\S]*[^\s]/.test(plain)) {
+            // Leave ordinary single-line paste to ProseMirror.
+            // A rich clipboard can contain line breaks not present in plain text.
+            if (!/^@[^:]{1,55}:\s+.+$/u.test(plain.trim()) && (plain.trim() || slice.content.childCount < 2)) return false;
+          }
+          const text = plain || slice.content.textBetween(0, slice.content.size, "\n", "\n");
+          const blocks = classifyPastedLines(text, namesRef.current);
+          if (blocks.length < 2) return false;
+          const nodes = blocks.map(block => paragraph(block.kind, block.text));
+          const state = editor.state;
+          // Insert complete screenplay paragraphs, not an inline soft-break blob.
+          const tr = state.tr.replaceSelection(new Slice(Fragment.fromArray(nodes), 0, 0));
+          editor.dispatch(tr.setMeta("paste", true).setMeta("uiEvent", "paste").scrollIntoView());
+          return true;
+        },
+
         handleTextInput(
           editor,
           from,
@@ -2047,7 +2147,7 @@ export default function ScriptEditor({
       `${preferences.fontSize}pt`,
 
     "--script-font":
-      `"${preferences.fontFamily}", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Tunga", "Nirmala UI", monospace`,
+      `"${preferences.fontFamily}", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Malayalam", "Tunga", "Nirmala UI", monospace`,
 
     zoom: preferences.zoom / 100,
   } as CSSProperties;
@@ -2212,26 +2312,31 @@ export default function ScriptEditor({
         <span className="toolbar-divider" />
 
         <div className="toolbar-group">
-          <select
-            value={kind}
-            aria-label="Screenplay element"
-            onChange={(event) =>
-              run(
-                setElement(
-                  event.target.value as ScreenplayKind
-                )
-              )
-            }
+          <div
+            role="group"
+            aria-label="Screenplay elements"
+            style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4 }}
           >
-            {screenplayKinds.map((element) => (
-              <option
+            {screenplayKinds.filter(element => element !== "Marker").map(element => (
+              <button
+                type="button"
                 key={element}
-                value={element}
+                aria-pressed={kind === element}
+                title={elementLabels[element] + " (Ctrl+" + (screenplayKinds.indexOf(element) + 1) + ")"}
+                disabled={!ready}
+                onMouseDown={event => event.preventDefault()}
+                onClick={() => run(setElement(element))}
+                style={{
+                  background: kind === element ? "#c4a46e" : "transparent",
+                  color: kind === element ? "#171717" : "inherit",
+                  border: "1px solid " + (kind === element ? "#c4a46e" : "var(--line, #3a3b40)"),
+                  fontWeight: kind === element ? 600 : 400,
+                }}
               >
                 {elementLabels[element]}
-              </option>
+              </button>
             ))}
-          </select>
+          </div>
 
           <button
             title="Toggle dual dialogue (Ctrl+Shift+D)"

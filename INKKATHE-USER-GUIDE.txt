@@ -1,5 +1,5 @@
 INKKATHE WRITING STUDIO
-Version 1.0.0 Beta
+Version 1.2.1
 Created by Sagar Manjunatha
 
 GETTING STARTED
@@ -52,8 +52,10 @@ Supported export choices:
 - Plain Text TXT
 - InkKathe project
 
-For PDF, choose Save as PDF or Microsoft Print
-to PDF and select the desired destination.
+For PDF, select PDF in Export and choose the destination.
+InkKathe generates a text PDF directly with embedded fonts.
+No system printer or online service is required.
+Check the final layout and text selection in your PDF viewer.
 
 Editable document formats use Save As.
 Compatibility and formatting can vary among editors.
@@ -79,6 +81,8 @@ Automatic recovery does not replace regular backups.
 REFERENCE LIBRARY
 
 Reference screenplays are provided for study.
+Read them offline. Watch film / Watch teaser opens YouTube
+in your browser and requires an internet connection.
 Observe the original creators' rights.
 
 BETA NOTICE
@@ -88,3 +92,48 @@ Please report issues and retain screenplay backups.
 
 For the full user manual, open the Help Centre
 from the InkKathe dashboard.
+
+INKKATHE 1.2.0 UPDATE
+
+PROJECT SAVING
+- New projects prompt for a location for the .inkkathe file. The suggested
+  directory is Documents/InkKathe/Projects, or the folder selected in settings.
+- Existing workspace projects stay where they are until you choose Save.
+  The first Save (Ctrl+S) asks for a file location. Later saves update it.
+- Save As (Ctrl+Shift+S) selects a new active file, leaving the earlier
+  file unchanged. Folder opens the active file's containing directory.
+- Linked projects autosave after a short pause. Recovery snapshots are
+  also queued independently in the native application data folder.
+- Application Settings shows the actual recovery directory and lets you
+  choose a default project folder. Back up the .inkkathe files separately.
+- Double-click a .inkkathe file to open via the registered desktop app.
+  A new file identity may be linked to its original location on confirmation.
+  If you already have the same identity from a different path, import a copy.
+  The browser Open file picker imports a copy; Save chooses where it lives.
+- If a file is removed or externally edited, Save As protects both revisions.
+  Do not delete the recovery folder or change project file extensions.
+  Browser mode retains local storage and downloads, not native linked saving.
+
+LANGUAGES AND PASTE
+- English, Kannada, Hindi, Tamil, Telugu and Malayalam are available in
+  the phonetic language picker. Use the letter chart, word choices and
+  remembered spellings. Conversion on space is transliteration, not translation.
+- Use English or switch off automatic conversion for Kanglish, Tanglish,
+  Telugu-English, Manglish and Hinglish. Mix Unicode scripts directly.
+- Plain text paste uses screenplay cues and blank lines to infer elements.
+  Use uppercase character cues (where case exists), known cast names, or
+  @NAME on a separate line. Use @NAME: dialogue for a cue and speech in
+  one line. Keep blank lines between dialogue and action. Ambiguous text
+  can be corrected using the direct screenplay element buttons.
+- This is a phonetic mapping, not an intelligent language translator.
+  Verify spelling, especially names and regional expressions.
+
+COVER AND STORY STRUCTURE
+- Title page: choose JPG, PNG or WebP under 15 MB, choose image size, or remove.
+  The photo is compressed and included in the project file and PDF/HTML/DOCX
+  exports when the title page is included. Text interchange formats omit it.
+- Beat Sheet: choose a template, append it without deleting existing beats.
+  Story Architecture also offers short/feature/series/Instagram structures.
+  All templates are flexible guides, not compulsory story rules.
+- The reference library includes four films with posters, screenplays,
+  credited details and the supplied YouTube film or teaser links.

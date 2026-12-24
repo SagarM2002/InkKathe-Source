@@ -7,7 +7,8 @@ export type WritingLanguage =
   | "kn"
   | "hi"
   | "ta"
-  | "te";
+  | "te"
+  | "ml";
 
 export interface LanguageOption {
   id: WritingLanguage;
@@ -65,6 +66,7 @@ export const writingLanguages: LanguageOption[] = [
     example: "namaskaaram",
     result: "నమస్కారం",
   },
+  { id: "ml", name: "Malayalam", nativeName: "മലയാളം", scheme: "malayalam", font: "Noto Sans Malayalam", example: "namaskaaram", result: "നമസ്കാരം" },
 ];
 
 const LANGUAGE_KEY =

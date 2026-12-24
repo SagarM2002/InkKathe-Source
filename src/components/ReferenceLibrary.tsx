@@ -15,6 +15,7 @@ import {
   FileText,
   LibraryBig,
   ShieldCheck,
+  ExternalLink,
 } from "lucide-react";
 
 import {
@@ -29,56 +30,151 @@ import type {
 import workerUrl
   from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
+import { invoke, isTauri } from "@tauri-apps/api/core";
 import "../styles/referenceLibrary.css";
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
-const films = [
+interface FilmReference {
+  id: string;
+  title: string;
+  originalTitle: string;
+  genre: string;
+  language: string;
+  author: string;
+  director: string;
+  credits?: string;
+  cast?: string;
+  runtime?: string;
+  draft: string;
+  pages: number;
+  description: string;
+  poster: string;
+  pdf: string;
+  videoUrl: string;
+  videoLabel: string;
+}
+
+const films: FilmReference[] = [
   {
-    id: "we-were-stupid",
-    title: "We Were Stupid",
-    originalTitle: "",
-    genre: "Coming-of-age drama",
-    language: "Kannada",
-    author: "Sagar Manjunatha",
-    draft: "Draft 9B",
-    pages: 40,
-    description:
-      "A reunion between former classmates brings unresolved misunderstandings from their teenage years back into their lives.",
-    poster: "/references/we-were-stupid.webp",
-    pdf: "/references/we-were-stupid.pdf",
+    "id": "we-were-stupid",
+    "title": "We Were Stupid",
+    "originalTitle": "",
+    "genre": "Coming-of-age drama",
+    "language": "Kannada",
+    "author": "Sagar Manjunatha",
+    "director": "Sagar Manjunatha",
+    "credits": "Screenplay assistance: Harsha Rajshekar",
+    "draft": "Draft 9B",
+    "pages": 40,
+    "description": "A reunion between former classmates brings unresolved misunderstandings from their teenage years back into their lives.",
+    "poster": "/references/we-were-stupid.webp",
+    "pdf": "/references/we-were-stupid.pdf",
+    "videoUrl": "https://youtu.be/JTQ7n0LBeFk",
+    "videoLabel": "Watch film"
   },
   {
-    id: "bottu",
-    title: "Bottu",
-    originalTitle: "ಬೊಟ್ಟು",
-    genre: "Social drama",
-    language: "Kannada",
-    author: "Sagar Manjunatha",
-    draft: "Original screenplay",
-    pages: 20,
-    description:
-      "Lakshmi arrives in Bengaluru with her husband Raju and finds herself lost in an unfamiliar city.",
-    poster: "/references/bottu.webp",
-    pdf: "/references/bottu.pdf",
+    "id": "bottu",
+    "title": "Bottu",
+    "originalTitle": "ಬೊಟ್ಟು",
+    "genre": "Social drama",
+    "language": "Kannada",
+    "author": "Sagar Manjunatha",
+    "director": "Sagar Manjunatha",
+    "credits": "Story: Harshitha Chowdhary & Sagar Manjunatha · Dialogues: Praveen Buchepalli & Sagar Manjunatha",
+    "cast": "Harshitha Chowdhary, Prajwal Maski",
+    "draft": "Original screenplay",
+    "pages": 20,
+    "description": "Lakshmi arrives in Bengaluru with her husband Raju and finds herself lost in an unfamiliar city.",
+    "poster": "/references/bottu.webp",
+    "pdf": "/references/bottu.pdf",
+    "videoUrl": "https://youtu.be/1aXHJCyw1XY",
+    "videoLabel": "Watch film"
   },
   {
-    id: "ale-moodadhe",
-    title: "Ale Moodadhe Ninthide Saagara",
-    originalTitle: "ಅಲೆ ಮೂಡದೆ ನಿಂತಿದೆ ಸಾಗರ",
-    genre: "Romantic drama",
-    language: "Kannada / English",
-    author: "Sagar Manjunatha",
-    draft: "Draft 11",
-    pages: 26,
-    description:
-      "An intimate conversation between Madhav and Radhika unfolds over a late-night video call.",
-    poster: "/references/ale-moodadhe.webp",
-    pdf: "/references/ale-moodadhe.pdf",
+    "id": "ale-moodadhe",
+    "title": "Ale Moodadhe Ninthide Saagara",
+    "originalTitle": "ಅಲೆ ಮೂಡದೆ ನಿಂತಿದೆ ಸಾಗರ",
+    "genre": "Romantic drama",
+    "language": "Kannada / English",
+    "author": "Sagar Manjunatha",
+    "director": "Sagar Manjunatha",
+    "cast": "Prajwal Maski, Impana Bharadwaj",
+    "draft": "Draft 11",
+    "pages": 26,
+    "description": "An intimate conversation between Madhav and Radhika unfolds over a late-night video call.",
+    "poster": "/references/ale-moodadhe.webp",
+    "pdf": "/references/ale-moodadhe.pdf",
+    "videoUrl": "https://youtu.be/ClPPRYXPd_I",
+    "videoLabel": "Watch teaser"
   },
+  {
+    "id": "presence",
+    "title": "PRESENCE",
+    "originalTitle": "",
+    "genre": "Psychological horror",
+    "language": "Kannada",
+    "author": "Prajwal M. Kale & Sagar Manjunatha",
+    "director": "Prajwal M. Kale",
+    "credits": "Story: Prajwal M. Kale · Screenplay & dialogues: Prajwal M. Kale & Sagar Manjunatha",
+    "cast": "Harsha Rajshekar",
+    "runtime": "17:05",
+    "draft": "Original screenplay",
+    "pages": 18,
+    "description": "A late-night radio host invites listeners to share their paranormal experiences. The night's unsettling stories bring horror closer to the studio.",
+    "poster": "/references/presence.webp",
+    "pdf": "/references/presence.pdf",
+    "videoUrl": "https://youtu.be/lSfA0BirWaE",
+    "videoLabel": "Watch film"
+  }
 ];
 
-type FilmReference = typeof films[number];
+function WatchLink({ film }: { film: FilmReference }) {
+  const [error, setError] = useState("");
+  const [opening, setOpening] = useState(false);
+
+  return (
+    <div className="ik-video-action">
+      <a
+        className="ik-watch-button"
+        href={film.videoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={film.videoLabel + ": " + film.title + " on YouTube (opens browser)"}
+        aria-busy={opening}
+        onClick={async (event) => {
+          if (!isTauri()) return;
+          event.preventDefault();
+          if (opening) return;
+          setOpening(true);
+          setError("");
+          try {
+            await invoke("open_reference_video", { filmId: film.id });
+          } catch {
+            setError("Could not open the browser. Copy this link to watch on YouTube:");
+          } finally {
+            setOpening(false);
+          }
+        }}
+      >
+        <ExternalLink size={15} />
+        {opening ? "Opening…" : film.videoLabel}
+        <span>YouTube</span>
+      </a>
+      {error && (
+        <div className="ik-video-error" role="alert">
+          <p>{error}</p>
+          <input
+            aria-label="YouTube link"
+            readOnly
+            value={film.videoUrl}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
 
 function PDFReader({
   film,
@@ -243,6 +339,7 @@ function PDFReader({
             {film.draft} · Read-only reference
           </small>
         </div>
+        <WatchLink film={film} />
       </div>
 
       <div className="ik-reader-toolbar">
@@ -360,6 +457,9 @@ export default function ReferenceLibrary() {
       film.genre,
       film.language,
       film.author,
+      film.director,
+      film.credits,
+      film.cast,
     ].join(" ").toLowerCase()
       .includes(search.toLowerCase())
   );
@@ -430,14 +530,14 @@ export default function ReferenceLibrary() {
               Explore original screenplays behind
               independent short films. Study dialogue,
               structure, character and cinematic
-              storytelling.
+              storytelling. Read offline, then watch the films or teaser on YouTube when connected.
             </p>
 
             <div className="ik-library-collection-head">
               <div>
                 <h2>Original screenplays</h2>
                 <small>
-                  3 films · Available offline
+                  {films.length} films · Screenplays available offline
                 </small>
               </div>
 
@@ -486,6 +586,9 @@ export default function ReferenceLibrary() {
                     <small>
                       Written by {film.author}
                     </small>
+                    <small>Directed by {film.director}</small>
+                    {film.credits && <small className="ik-film-credits">{film.credits}</small>}
+                    {film.cast && <small>Cast: {film.cast}</small>}
 
                     <p>{film.description}</p>
 
@@ -496,6 +599,7 @@ export default function ReferenceLibrary() {
                         <FileText size={13} />
                         {film.pages} pages
                       </span>
+                      {film.runtime && <span>Runtime {film.runtime}</span>}
                     </div>
 
                     <button
@@ -506,6 +610,8 @@ export default function ReferenceLibrary() {
                       Read screenplay
                       <ArrowRight size={15} />
                     </button>
+
+                    <WatchLink film={film} />
 
                     <small className="ik-film-draft">
                       {film.draft}

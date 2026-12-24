@@ -116,6 +116,12 @@ interface WorkspaceProps {
   update: (project: Project) => void;
   back: () => void;
   saved: boolean;
+  filePath?: string;
+  fileError?: string;
+  savedAt?: number;
+  onSave?: () => void;
+  onSaveAs?: () => void;
+  onReveal?: () => void;
   onOpenSettings: () => void;
 }
 
@@ -132,7 +138,7 @@ export default function Workspace({
   p,
   update,
   back,
-  saved,
+  saved, filePath, fileError, savedAt, onSave, onSaveAs, onReveal,
   onOpenSettings,
 }: WorkspaceProps) {
   const [tab, setTab] =
@@ -440,6 +446,10 @@ export default function Workspace({
             {" · "}
             {data.draft || "Draft 01"}
           </small>
+          <small title={filePath || "Local recovery only. Click Save to choose a project file."}
+            style={{display:"block",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",maxWidth:"100%"}}>
+            {filePath || "No linked project file · Recovery storage"}
+          </small>
 
         </div>
 
@@ -452,7 +462,7 @@ export default function Workspace({
           <Settings size={19} />
         </button>
 
-        <span className="save-status">
+        <span className="save-status" title={fileError || (savedAt ? "Last saved: " + new Date(savedAt).toLocaleString() : "Automatic local recovery")}>
 
           {saved
             ? <CheckCircle2 size={15} />
@@ -460,8 +470,8 @@ export default function Workspace({
           }
 
           {saved
-            ? "Saved locally"
-            : "Saving or backup pending..."}
+            ? (filePath ? "All changes saved" : "Recovery saved")
+            : (fileError ? "File not saved" : "Saving...")}
 
         </span>
 
@@ -489,12 +499,12 @@ export default function Workspace({
           History
         </button>
 
+        <button className="secondary" onClick={onSave || (() => download(p))} title="Save (Ctrl+S)">Save</button>
+        {onReveal && <button className="secondary" onClick={onReveal} title={filePath ? "Show project folder" : "Show recovery folder"}>Folder</button>}
         <button
           className="secondary"
 
-          onClick={() =>
-            download(p)
-          }
+          onClick={onSaveAs || (() => download(p))}
         >
           <Download size={16} />
 

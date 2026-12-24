@@ -44,6 +44,7 @@ const examples: Record<
   Hindi: "namaste",
   Tamil: "vaNakkam",
   Telugu: "namaskaaram",
+  Malayalam: "namaskaram",
 };
 
 export default function PhoneticToolbar({

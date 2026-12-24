@@ -1,6 +1,6 @@
 export interface ApplicationPreferences {
   theme: "dark" | "light" | "system";
-  writingLanguage: "en-IN" | "kn-IN";
+  writingLanguage: "en-IN" | "kn-IN" | "hi-IN" | "ta-IN" | "te-IN" | "ml-IN";
   exportTitlePage: "project" | "yes" | "no";
   exportMarkers: "project" | "yes" | "no";
   watermark: string;

@@ -1,3 +1,4 @@
+import { beatTemplates } from "../utils/beatTemplates";
 
 import { useState } from "react";
 
@@ -100,6 +101,14 @@ const formats = [
 ] as const;
 
 const presets: Preset[] = [
+  ...beatTemplates.map(template => ({
+    id: "v12-" + template.id,
+    name: template.name,
+    description: "Flexible planning guide. Adjust every beat to suit your story.",
+    formats: template.kinds.map(kind => kind === "Series" ? "Web series" : kind).filter((kind, index, all) => all.indexOf(kind) === index) as StoryFormat[],
+    beats: template.beats,
+  })),
+
   {
     id: "short-classic",
     name: "Short Film Structure",

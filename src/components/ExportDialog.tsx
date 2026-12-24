@@ -192,18 +192,7 @@ export default function ExportDialog({
         return;
       }
 
-      if (format === "pdf") {
-        setSuccess(
-          "Print interface requested. " +
-          "Select Save as PDF or Microsoft Print to PDF, " +
-          "then choose your destination."
-        );
-
-      } else {
-        setSuccess(
-          "Export completed successfully."
-        );
-      }
+      setSuccess("Export completed successfully.");
 
     } catch (error) {
       setError(

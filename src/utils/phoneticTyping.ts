@@ -10,7 +10,8 @@ export type WritingLanguage =
   | "Kannada"
   | "Hindi"
   | "Tamil"
-  | "Telugu";
+  | "Telugu"
+  | "Malayalam";
 
 interface Transliterator {
   t(
@@ -60,6 +61,7 @@ export const writingLanguages: {
     native: "తెలుగు",
     scheme: "telugu",
   },
+  { name: "Malayalam", native: "മലയാളം", scheme: "malayalam" },
 ];
 
 export const LANGUAGE_KEY =
@@ -152,6 +154,7 @@ const common: Partial<Record<WritingLanguage, Record<string, string>>> = {
   },
   Hindi: { namaste: "नमस्ते", sagar: "सागर", hindi: "हिंदी", shukriya: "शुक्रिया" },
   Tamil: { vanakkam: "வணக்கம்", tamil: "தமிழ்", nandri: "நன்றி", sagar: "சாகர்" },
+  Malayalam: { namaskaram: "നമസ്കാരം", malayalam: "മലയാളം", sukhamano: "സുഖമാണോ", nanni: "നന്ദി", sagar: "സാഗർ" },
   Telugu: { namaskaram: "నమస్కారం", telugu: "తెలుగు", sagar: "సాగర్" },
 };
 

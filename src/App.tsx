@@ -1,3 +1,4 @@
+import { attachOpenedFile, projectLink, projectFileError, projectDialogOpen, saveLinkedAs, flushLinkedProjects, showProjectFolder } from "./utils/linkedProjects";
 import { isSaveDialogOpen } from "./utils/nativeSave";
 import {
   restoreWorkspace,
@@ -43,9 +44,11 @@ import {
 interface OpenedProject {
   name: string;
   content: string;
+  path: string;
+  token: string;
 }
 
-const MAX_FILE_SIZE = 25 * 1024 * 1024;
+const MAX_FILE_SIZE = 64 * 1024 * 1024;
 
 export default function App() {
   const [projects, setProjects] =
@@ -58,6 +61,14 @@ export default function App() {
     useState("");
 
   const backupVersion = useRef(0);
+  const fileTimer = useRef<number | undefined>(undefined);
+  const [fileRevision, setFileRevision] = useState(0);
+  useEffect(() => {
+    const refresh = () => setFileRevision(v => v + 1);
+    window.addEventListener("inkkathe-file-status", refresh);
+    return () => { window.removeEventListener("inkkathe-file-status", refresh); window.clearTimeout(fileTimer.current); };
+  }, []);
+
 
   const closingRef = useRef(false);
 
@@ -82,6 +93,27 @@ export default function App() {
   const p = projects.find(
     item => item.id === active
   );
+
+  const link = p ? projectLink(p.id) : undefined;
+  const fileError = p ? projectFileError(p.id) : "";
+  // Subscription repaint; the link registry is intentionally outside portable project JSON.
+  void fileRevision;
+
+  const saveActive = useCallback(async (asCopy: boolean) => {
+    const current = projectsRef.current.find(item => item.id === active);
+    if (!current || closingRef.current) return;
+    window.clearTimeout(fileTimer.current);
+    setSaved(false);
+    const chosen = !isTauri() || asCopy || !projectLink(current.id)
+      ? await saveLinkedAs(current) : true;
+    const version = backupVersion.current;
+    const fileOK = await flushLinkedProjects(projectsRef.current);
+    const recoveryOK = await flushWorkspace(projectsRef.current);
+    if (version === backupVersion.current) setSaved(fileOK && recoveryOK);
+    if ((!chosen && projectFileError(current.id)) || !fileOK || !recoveryOK) {
+      window.alert(projectFileError(current.id) || "Could not save all project data. Use Save As to protect your work.");
+    }
+  }, [active]);
 
   const closeSettings = useCallback(() => {
     setSettingsOpen(false);
@@ -129,6 +161,11 @@ export default function App() {
         projectsRef.current = restored;
         setProjects(restored);
         setStorageReady(true);
+        if (isTauri()) {
+          const version = backupVersion.current;
+          setSaved(false);
+          void flushLinkedProjects(restored).then(ok => { if (!cancelled && version === backupVersion.current) setSaved(ok); });
+        }
       })
       .catch(error => {
         if (!cancelled) {
@@ -165,11 +202,15 @@ export default function App() {
 
       setSaved(false);
 
-      void queueWorkspaceBackup(next).then(success => {
-        if (version === backupVersion.current) {
-          setSaved(success);
-        }
-      });
+      // Recovery is queued immediately; portable writes are debounced and serialized.
+      const recovery = queueWorkspaceBackup(next);
+      window.clearTimeout(fileTimer.current);
+      fileTimer.current = window.setTimeout(async () => {
+        const [success, files] = await Promise.all([
+          recovery, flushLinkedProjects(projectsRef.current),
+        ]);
+        if (version === backupVersion.current) setSaved(success && files);
+      }, 700);
 
       return localSaved;
     },
@@ -184,6 +225,16 @@ export default function App() {
       ]);
 
       setActive(project.id);
+      if (isTauri()) {
+        window.setTimeout(() => {
+          void saveLinkedAs(project).then(async () => {
+            const ok = await flushLinkedProjects(projectsRef.current);
+            if (!ok || projectFileError(project.id)) {
+              window.alert(projectFileError(project.id) || "Project remains in local recovery. Use Save As to choose a project file.");
+            }
+          });
+        }, 0);
+      }
 
       if (!stored) {
         window.alert(
@@ -208,7 +259,7 @@ export default function App() {
       if (
         disposed ||
         checking ||
-        isSaveDialogOpen() ||
+        isSaveDialogOpen() || projectDialogOpen() ||
         processingFile.current
       ) {
         return;
@@ -238,9 +289,10 @@ export default function App() {
           const observed =
             backupVersion.current;
 
-          success = await flushWorkspace(
-            projectsRef.current
-          );
+          window.clearTimeout(fileTimer.current);
+          const recoveryOK = await flushWorkspace(projectsRef.current);
+          const fileOK = await flushLinkedProjects(projectsRef.current);
+          success = recoveryOK && fileOK;
 
           if (
             observed ===
@@ -266,7 +318,7 @@ export default function App() {
         setSaved(false);
 
         const leave = window.confirm(
-          "InkKathe could not complete its disk backup.\n\n" +
+          "InkKathe could not complete its project save or disk backup.\n\n" +
           "OK: Close anyway. Unsaved changes may be lost.\n" +
           "Cancel: Return and save a project copy."
         );
@@ -323,6 +375,11 @@ export default function App() {
     if (!storageReady) return;
 
     function handleSave(event: KeyboardEvent) {
+      if (!event.isComposing && !closingRef.current && (event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "o") {
+        event.preventDefault();
+        input.current?.click();
+        return;
+      }
       if (
         event.isComposing ||
         closingRef.current ||
@@ -337,42 +394,7 @@ export default function App() {
 
       if (event.repeat) return;
 
-      if (event.shiftKey) {
-        const current =
-          projectsRef.current.find(
-            item => item.id === active
-          );
-
-        if (current) {
-          download(current);
-        }
-
-        return;
-      }
-
-      void flushWorkspace(
-        projectsRef.current
-      ).then(success => {
-        const current =
-          projectsRef.current;
-
-        if (success) {
-          try {
-            saveProjects(current);
-          } catch (error) {
-            console.error(error);
-          }
-        }
-
-        setSaved(success);
-
-        if (!success) {
-          window.alert(
-            "The workspace could not be saved. " +
-            "Please use Save As to protect your work."
-          );
-        }
-      });
+      void saveActive(event.shiftKey);
     }
 
     window.addEventListener(
@@ -386,7 +408,7 @@ export default function App() {
         handleSave
       );
     };
-  }, [active, storageReady]);
+  }, [saveActive, storageReady]);
 
   function update(project: Project) {
     persist(
@@ -402,7 +424,7 @@ export default function App() {
   }
 
   const importNativeProject = useCallback(
-    (name: string, content: string) => {
+    (name: string, content: string, nativePath?: string, nativeToken?: string) => {
       const parsed: unknown = JSON.parse(
         content.replace(/^\uFEFF/, "")
       );
@@ -416,6 +438,25 @@ export default function App() {
       const existing = projectsRef.current.find(
         item => item.id === parsed.id
       );
+
+      if (nativePath && nativeToken && /\.inkkathe$/i.test(nativePath)) {
+        const linkedWorkspace = projectsRef.current.find(item => projectLink(item.id)?.path === nativePath);
+        if (linkedWorkspace) {
+          setActive(linkedWorkspace.id);
+          // A differing on-disk revision will be rejected by the next native save.
+          if (projectLink(linkedWorkspace.id)?.token !== nativeToken) {
+            window.alert("The linked file changed outside InkKathe. Your workspace copy is open; use Save As to keep both versions.");
+          }
+          return;
+        }
+        if (!existing && window.confirm("Open and edit this project at its current file location?\n\n" + nativePath)) {
+          if (attachOpenedFile(parsed, nativePath, nativeToken)) {
+            persist([...projectsRef.current, parsed]);
+            setActive(parsed.id);
+            return;
+          }
+        }
+      }
 
       const accepted = window.confirm(
         "OPEN INKKATHE PROJECT\n\n" +
@@ -453,7 +494,7 @@ export default function App() {
       });
 
     },
-    [create]
+    [create, persist]
   );
 
   // Receive files opened through Windows Explorer.
@@ -486,7 +527,7 @@ export default function App() {
         if (file && !disposed) {
           importNativeProject(
             file.name,
-            file.content
+            file.content, file.path, file.token
           );
         }
 
@@ -571,7 +612,13 @@ export default function App() {
         <Workspace
           key={p.id}
           p={p}
-          saved={saved}
+          saved={saved && !fileError}
+          filePath={link?.path || ""}
+          fileError={fileError}
+          savedAt={link?.savedAt}
+          onSave={() => void saveActive(false)}
+          onSaveAs={() => void saveActive(true)}
+          onReveal={() => void showProjectFolder(link?.path).catch(error => window.alert(String(error)))}
           update={update}
           back={() => setActive(null)}
           onOpenSettings={() =>
@@ -628,7 +675,7 @@ export default function App() {
 
           if (file.size > MAX_FILE_SIZE) {
             window.alert(
-              "Project exceeds the 25 MB import limit."
+              "Project exceeds the 64 MB import limit."
             );
 
             return;

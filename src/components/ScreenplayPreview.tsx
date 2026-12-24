@@ -137,7 +137,7 @@ export default function ScreenplayPreview({
     "--to-paper-height": dimensions.height,
 
     "--to-preview-font":
-      `"${preferences.fontFamily}", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Nirmala UI", monospace`,
+      `"${preferences.fontFamily}", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Malayalam", "Nirmala UI", monospace`,
 
     "--to-preview-font-size":
       `${preferences.fontSize}pt`,

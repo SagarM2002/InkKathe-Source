@@ -80,7 +80,7 @@
 .to-language-list {
   display: grid;
   grid-template-columns:
-    repeat(5,minmax(0,1fr));
+    repeat(6,minmax(0,1fr));
   gap: 7px;
   margin-bottom: 28px;
 }
@@ -102,7 +102,7 @@
     "Noto Sans Kannada",
     "Noto Sans Devanagari",
     "Noto Sans Tamil",
-    "Noto Sans Telugu",
+    "Noto Sans Telugu", "Noto Sans Malayalam",
     sans-serif;
 }
 
@@ -210,7 +210,7 @@
     "Noto Sans Kannada",
     "Noto Sans Devanagari",
     "Noto Sans Tamil",
-    "Noto Sans Telugu",
+    "Noto Sans Telugu", "Noto Sans Malayalam",
     sans-serif;
 }
 
@@ -277,7 +277,7 @@
     "Noto Sans Kannada",
     "Noto Sans Devanagari",
     "Noto Sans Tamil",
-    "Noto Sans Telugu",
+    "Noto Sans Telugu", "Noto Sans Malayalam",
     "Nirmala UI",
     monospace;
 }

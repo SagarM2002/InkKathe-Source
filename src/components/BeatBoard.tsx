@@ -1,3 +1,4 @@
+import { availableBeatTemplates } from "../utils/beatTemplates";
 import { useState } from "react";
 
 import {
@@ -201,6 +202,18 @@ export default function BeatBoard({
   onCreateScene,
 }: Props) {
   const board = readBoard(value);
+  const templates = availableBeatTemplates(project.kind);
+  const [chosenTemplate, setChosenTemplate] = useState(templates[0]?.id || "free");
+  function addTemplate() {
+    const template = templates.find(t => t.id === chosenTemplate) || templates[0];
+    if (!template) return;
+    const section = createSection(template.name, board.sections.length);
+    const beats = template.beats.map(([title, purpose]) => ({
+      ...createBeat(section.id), title, purpose, color: section.color,
+    }));
+    save({...board, sections: [...board.sections, section], beats: [...board.beats, ...beats]});
+    setSelectedId(beats[0]?.id || "");
+  }
 
   const characters = readCharacters(
     project.notes?.[CHARACTER_KEY] || ""
@@ -1521,6 +1534,10 @@ export default function BeatBoard({
           </div>
 
           <div className="bb-actions">
+            <select aria-label="Beat template" value={chosenTemplate} onChange={e=>setChosenTemplate(e.target.value)} className="bb-button">
+              {templates.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}
+            </select>
+            <button className="bb-button" onClick={addTemplate} title="Append a template without replacing existing beats">Add template</button>
             <button
               className="bb-button"
               onClick={exportBoard}

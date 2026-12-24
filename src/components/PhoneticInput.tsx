@@ -312,7 +312,7 @@ export default function PhoneticInput({
 
               <div
                 className="to-transliterated-preview"
-                lang={({English:"en", Kannada:"kn", Hindi:"hi", Tamil:"ta", Telugu:"te"})[language]}
+                lang={({English:"en", Kannada:"kn", Hindi:"hi", Tamil:"ta", Telugu:"te", Malayalam:"ml"})[language]}
                 style={{
                   fontFamily:
                     "inherit",
@@ -373,10 +373,7 @@ export default function PhoneticInput({
                     <thead>
                       <tr>
                         <th>Input</th>
-                        <th>ಕನ್ನಡ</th>
-                        <th>हिन्दी</th>
-                        <th>தமிழ்</th>
-                        <th>తెలుగు</th>
+                        {writingLanguages.filter(item => item.name !== "English").map(item => <th key={item.name}>{item.native}</th>)}
                       </tr>
                     </thead>
 

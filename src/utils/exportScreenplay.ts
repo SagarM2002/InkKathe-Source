@@ -19,6 +19,7 @@ import {
   WidthType,
   BorderStyle,
   TextRun,
+  ImageRun,
   AlignmentType,
   Header,
   PageNumber,
@@ -28,6 +29,7 @@ import {
 
 import {
   titlePage,
+  validCoverImage,
   saveProjectAs,
   getFormattedRuns,
 } from "../model";
@@ -381,7 +383,8 @@ export function createPrintHTML(
     ? `
       <section class="cover">
 
-        <div class="cover-main">
+        <div class="cover-main${validCoverImage(cover.coverImage) ? " has-photo" : ""}">
+          ${validCoverImage(cover.coverImage) ? `<img alt="Film cover" class="print-cover-image" src="${cover.coverImage}" style="width:${cover.coverImageSize === "small" ? 45 : cover.coverImageSize === "large" ? 90 : 68}mm;height:${cover.coverImageSize === "small" ? 30 : cover.coverImageSize === "large" ? 60 : 45}mm" />` : ""}
 
           <h1>${escapeHTML(cleanText(project.title))}</h1>
 
@@ -561,7 +564,7 @@ export function createPrintHTML(
       "${kannadaFont}",
       "Noto Sans Devanagari",
       "Noto Sans Tamil",
-      "Noto Sans Telugu",
+      "Noto Sans Telugu", "Noto Sans Malayalam",
       "Tunga",
       "Nirmala UI",
       monospace;
@@ -599,6 +602,9 @@ export function createPrintHTML(
     padding-top: 55mm;
     text-align: center;
   }
+
+  .cover-main.has-photo { padding-top: 12mm; }
+  .print-cover-image { display: block; margin: 0 auto 7mm; object-fit: contain; }
 
   .cover h1 {
     font-size: 22pt;
@@ -1047,7 +1053,7 @@ async function preparePaginatedPrint(
         font +
         '", "' +
         kannadaFont +
-        '", monospace;',
+        '", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Malayalam", "Nirmala UI", monospace;',
 
       "--to-preview-font-size:" +
         options.fontSize +
@@ -1172,6 +1178,9 @@ async function preparePaginatedPrint(
   printDocument.head.appendChild(
     style
   );
+
+  const { prepareDirectPdfFonts } = await import("./directPdf");
+  await prepareDirectPdfFonts(printDocument, options);
 
   const main =
     printDocument.querySelector(
@@ -1428,6 +1437,7 @@ export async function exportPDF(
       await printDocument.fonts.ready;
     }
 
+    await Promise.all(Array.from(printDocument.images).map(img => img.decode().catch(() => {})));
     await preparePaginatedPrint(
       printDocument,
 
@@ -1436,27 +1446,15 @@ export async function exportPDF(
       options
     );
 
-    printWindow.addEventListener(
-      "afterprint",
-      () => {
-        iframe.remove();
-      },
-
-      { once: true }
-    );
-
-    printWindow.focus();
-
-    printWindow.print();
-
-    setTimeout(() => {
-      iframe.remove();
-    }, 300000);
+    const { buildDirectPdf } = await import("./directPdf");
+    const blob = await buildDirectPdf(printDocument, options, project.title, project.author || "");
+    return await saveBlob(blob, filename(project.title) + ".pdf");
   } catch (error) {
     iframe.remove();
 
     throw error;
   } finally {
+    iframe.remove();
     window.clearTimeout(timeoutId);
   }
 }
@@ -1486,7 +1484,7 @@ function createRuns(
     .forEach((line, index) => {
       const segments =
         line.match(
-          /[\u0C80-\u0CFF\u200C\u200D]+|[^\u0C80-\u0CFF\u200C\u200D]+/gu
+          /[\u0900-\u097F\u200C\u200D]+|[\u0B80-\u0BFF\u200C\u200D]+|[\u0C00-\u0C7F\u200C\u200D]+|[\u0C80-\u0CFF\u200C\u200D]+|[\u0D00-\u0D7F\u200C\u200D]+|[^\u0900-\u097F\u0B80-\u0D7F\u200C\u200D]+|[\s\S]/gu
         ) || [""];
 
       segments.forEach(
@@ -1497,6 +1495,10 @@ function createRuns(
 
               font: containsKannada(segment)
                 ? options.kannadaFont
+                : /[\u0900-\u097F]/u.test(segment) ? "Noto Sans Devanagari"
+                : /[\u0B80-\u0BFF]/u.test(segment) ? "Noto Sans Tamil"
+                : /[\u0C00-\u0C7F]/u.test(segment) ? "Noto Sans Telugu"
+                : /[\u0D00-\u0D7F]/u.test(segment) ? "Noto Sans Malayalam"
                 : options.fontFamily,
 
               size: size * 2,
@@ -1766,6 +1768,12 @@ export async function exportDOCX(
   const coverParagraphs: Paragraph[] = [];
 
   if (options.includeTitlePage) {
+    if (validCoverImage(cover.coverImage)) {
+      const img = new Image(); img.src = cover.coverImage; await img.decode();
+      const width = cover.coverImageSize === "small" ? 180 : cover.coverImageSize === "large" ? 360 : 270;
+      const ratio = Math.min(width / img.naturalWidth, width * 2 / 3 / img.naturalHeight);
+      coverParagraphs.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600, after: 300 }, children: [new ImageRun({ type: "jpg", data: Uint8Array.from(atob(cover.coverImage.split(",")[1]), ch => ch.charCodeAt(0)), transformation: { width: Math.max(1, Math.round(img.naturalWidth * ratio)), height: Math.max(1, Math.round(img.naturalHeight * ratio)) } })] }));
+    }
     coverParagraphs.push(
       new Paragraph({
         children: createRuns(
@@ -1779,7 +1787,7 @@ export async function exportDOCX(
         alignment: AlignmentType.CENTER,
 
         spacing: {
-          before: 3000,
+          before: validCoverImage(cover.coverImage) ? 200 : 3000,
           after: 300,
         },
       })
@@ -2368,8 +2376,7 @@ export async function exportScreenplay(
 ): Promise<boolean> {
   switch (format) {
     case "pdf":
-      await exportPDF(project, options);
-      return true;
+      return exportPDF(project, options);
 
     case "docx":
       return exportDOCX(project, options);

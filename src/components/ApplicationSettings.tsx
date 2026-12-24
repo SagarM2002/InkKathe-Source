@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { defaultProjectFolder, chooseDefaultProjectFolder, getRecoveryPath, showProjectFolder } from "../utils/linkedProjects";
 
 import {
   Settings,
@@ -75,6 +76,10 @@ export default function ApplicationSettings({
   );
 
   const [message, setMessage] = useState("");
+  const [folder, setFolder] = useState(defaultProjectFolder);
+  const [recoveryPath, setRecoveryPath] = useState("Loading…");
+  useEffect(() => { void getRecoveryPath().then(setRecoveryPath).catch(error => setRecoveryPath(String(error))); }, []);
+
 
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
@@ -400,6 +405,10 @@ export default function ApplicationSettings({
                   >
                     <option value="en-IN">English (India)</option>
                     <option value="kn-IN">Kannada - ಕನ್ನಡ</option>
+                    <option value="hi-IN">Hindi - हिन्दी</option>
+                    <option value="ta-IN">Tamil - தமிழ்</option>
+                    <option value="te-IN">Telugu - తెలుగు</option>
+                    <option value="ml-IN">Malayalam - മലയാളം</option>
                   </select>
                 </label>
 
@@ -414,10 +423,7 @@ export default function ApplicationSettings({
                 </div>
 
                 <div className="to-settings-note">
-                  Kannada and English can be mixed in the
-                  same screenplay. This setting does not
-                  translate text or change your keyboard.
-                  Use your Windows Kannada input method.
+                  All six languages can be mixed in one screenplay. Select the phonetic input language in the editor to convert Roman typing. Choose English or turn conversion off for Kanglish, Tanglish, Telugu-English, Manglish or Hinglish.
                 </div>
               </>
             )}
@@ -460,10 +466,15 @@ export default function ApplicationSettings({
                 </label>
 
                 <div className="to-settings-note">
-                  Use Save As to create a portable .inkkathe
-                  project in any folder. Desktop recovery
-                  retains recent workspace snapshots.
-                  Keep separate copies of important scripts.
+                  Save chooses a portable .inkkathe file for existing projects. Save As chooses a fresh location. Linked files update automatically; recovery snapshots stay separate. Keep independent backups.
+                </div>
+                <div className="to-setting-row">
+                  <div><strong>Default project folder</strong><small style={{overflowWrap:"anywhere"}}>{folder || "Documents / InkKathe / Projects"}</small></div>
+                  <button className="secondary" onClick={() => void chooseDefaultProjectFolder().then(setFolder).catch(error => setMessage(String(error)))}>Browse</button>
+                </div>
+                <div className="to-setting-row">
+                  <div><strong>Recovery folder</strong><small style={{overflowWrap:"anywhere"}}>{recoveryPath}</small></div>
+                  <button className="secondary" onClick={() => void showProjectFolder().catch(error => setMessage(String(error)))}>Open folder</button>
                 </div>
               </>
             )}
@@ -574,7 +585,7 @@ export default function ApplicationSettings({
 
                   <p>Writing Studio</p>
 
-                  <span>Version 1.0.0 Beta</span>
+                  <span>Version 1.2.1</span>
                 </div>
 
                 <div className="to-about-info">

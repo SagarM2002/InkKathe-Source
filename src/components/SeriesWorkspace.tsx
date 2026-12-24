@@ -644,14 +644,17 @@ function SeriesManager(props: Props) {
           <CheckCircle2 size={15} />
 
           {saved
-            ? "Saved locally"
-            : "Saving or backup pending..."}
+            ? (props.filePath ? "All changes saved" : "Recovery saved")
+            : (props.fileError ? "File not saved" : "Saving...")}
         </span>
 
+        <small title={props.filePath || "Recovery storage"} style={{maxWidth:180,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{props.filePath || "No linked project file"}</small>
+        <button type="button" className="series-secondary" onClick={props.onSave || (() => download(p))}>Save</button>
+        {props.onReveal && <button type="button" className="series-secondary" onClick={props.onReveal}>Folder</button>}
         <button
           type="button"
           className="series-secondary"
-          onClick={() => download(p)}
+          onClick={props.onSaveAs || (() => download(p))}
         >
           <Download size={16} />
           Save series as

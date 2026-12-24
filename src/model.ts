@@ -53,7 +53,13 @@ export type TitlePage = {
   contact: string;
   include: boolean;
   printMarkers: boolean;
+  coverImage?: string;
+  coverImageSize?: "small" | "medium" | "large";
 };
+
+export function validCoverImage(value: unknown): value is string {
+  return typeof value === "string" && value.length <= 450000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+}
 
 export type Project = {
   id: string;
@@ -204,6 +210,8 @@ export function validProject(x: unknown): x is Project {
       typeof p.titlePage.contact === "string" &&
       typeof p.titlePage.include === "boolean" &&
       typeof p.titlePage.printMarkers === "boolean" &&
+      (p.titlePage.coverImage === undefined || validCoverImage(p.titlePage.coverImage)) &&
+      (p.titlePage.coverImageSize === undefined || ["small", "medium", "large"].includes(p.titlePage.coverImageSize)) &&
       Array.isArray(p.titlePage.credits) &&
       p.titlePage.credits.every(
         (c) =>

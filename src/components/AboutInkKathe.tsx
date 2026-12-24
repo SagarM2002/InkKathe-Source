@@ -15,7 +15,7 @@ import {
 
 import "../styles/aboutInkKathe.css";
 
-const VERSION = "0.21.3";
+const VERSION = "1.2.1";
 
 const features = [
   {

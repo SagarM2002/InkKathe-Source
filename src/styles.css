@@ -1214,3 +1214,11 @@
   gap: 6px;
   margin-top: 14px;
 }
+@font-face { font-family: "Noto Sans Malayalam"; src: url("/fonts/NotoSansMalayalam-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Noto Sans Malayalam"; src: url("/fonts/NotoSansMalayalam-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+.cover-page { font-family: "Courier Prime", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Malayalam", "Nirmala UI", monospace; }
+.cover-photo { display: block; margin: 0 auto 22px; object-fit: contain; max-width: 100%; }
+.cover-photo-small { width: 180px; height: 120px; }
+.cover-photo-medium { width: 270px; height: 180px; }
+.cover-photo-large { width: 360px; height: 240px; }
+.cover-upload { display: grid; gap: 8px; margin: 16px 0; }

@@ -40,6 +40,22 @@ interface Article {
 
 const articles: Article[] = [
   {
+    id: "update121", category: "Getting started", title: "What's new in 1.2.1", description: "Direct, searchable PDF export", icon: BookOpen,
+    sections: [
+      { title: "Export PDF directly", text: "Choose Export, PDF, review the options, then select a destination. InkKathe writes a PDF file directly without an operating system print dialog. English, Kannada, Hindi, Tamil, Telugu and Malayalam fonts are embedded. Text is selectable, and title-page cover images remain images. Check the exported layout and mixed-language text in your PDF viewer." }
+    ]
+  },
+  {
+    id: "update12", category: "Getting started", title: "What's new in 1.2.0", description: "Project files, covers, language input and story templates", icon: BookOpen,
+    sections: [
+      { title: "Project files", text: "Save chooses a file on first use and updates it afterward. Save As changes the active file, preserving the old copy. Folder opens its location. Recovery remains separate. If a linked file is edited externally or removed, use Save As." },
+      { title: "Cover photo", text: "In Title page, choose a JPG, PNG or WebP under 15 MB. Choose Small, Medium or Large. The photo stays with your project and is included in PDF, HTML and DOCX title pages. Text interchange formats omit it." },
+      { title: "Paste screenplay text", text: "Paste plain text using uppercase or known character names on separate lines. Use @NAME: dialogue or @NAME on its own line to mark a speaker explicitly in any script. A blank line separates dialogue from action. Correct ambiguous paragraphs with the direct format buttons." },
+      { title: "Beat templates", text: "Choose a structure in Beat Sheet and select Add template. Existing beats are preserved. Story Architecture offers additional film, season, episode and vertical story templates. Treat them as optional prompts." },
+      { title: "Reference films", text: "Read four film screenplays and watch the supplied films or teaser via the reference library. Watch requires an internet connection." }
+    ]
+  },
+  {
     id: "welcome",
     category: "Getting started",
     title: "Welcome to InkKathe",
@@ -76,9 +92,9 @@ const articles: Article[] = [
       {
         title: "Saving your work",
         text:
-          "InkKathe automatically saves projects to local application storage. Watch the saving indicator in the workspace header.",
+          "The first Save (Ctrl+S) lets you select a portable .inkkathe file. Further edits autosave to this file and separately to recovery storage. The workspace header displays the file location; Folder opens its directory. Save As makes a new active copy. Existing projects keep their recovery copy until you choose Save.",
         note:
-          "Local saving is not a replacement for external backups. Regularly export native InkKathe project files to a separate folder or drive.",
+          "Application Settings shows the actual recovery directory and lets you set a default project folder. Keep independent backups of your .inkkathe files. Browser mode uses local storage and downloads instead of native file linking.",
       },
     ],
   },
@@ -261,7 +277,7 @@ const articles: Article[] = [
     category: "Screenplay writing",
     title: "Multilingual phonetic typing",
     description:
-      "Write Kannada, English, Hindi, Tamil and Telugu offline.",
+      "Write Kannada, English, Hindi, Tamil, Telugu and Malayalam offline.",
     icon: Languages,
     sections: [
       {
@@ -284,6 +300,7 @@ const articles: Article[] = [
           ["Hindi", "हिन्दी"],
           ["Tamil", "தமிழ்"],
           ["Telugu", "తెలుగు"],
+          ["Malayalam", "മലയാളം"],
         ],
       },
       {
@@ -296,6 +313,7 @@ const articles: Article[] = [
           ["Hindi", "namaste", "नमस्ते"],
           ["Tamil", "vaNakkam", "வணக்கம்"],
           ["Telugu", "namaskaaram", "నమస్కారం"],
+          ["Malayalam", "namaskaram", "നമസ്കാരം"],
         ],
       },
       {
@@ -311,7 +329,7 @@ const articles: Article[] = [
       {
         title: "Changing languages",
         text:
-          "Switch to English whenever you want to write an English word without transliteration. Switch back to your preferred Indian language when required.",
+          "Switch to English or disable Auto for Kanglish, Tanglish, Telugu-English, Manglish and Hinglish. This preserves Roman letters. Switch back to your preferred Indian language for conversion. Transliteration is not translation; check names and ambiguous spellings.",
       },
       {
         title: "Important limitations",
@@ -533,7 +551,7 @@ const articles: Article[] = [
       {
         title: "Reference screenplay library",
         text:
-          "Explore the included reference screenplays from Sagar Manjunatha's short films where available. Use them to study formatting and writing techniques.",
+          "Explore the four included reference screenplays, including PRESENCE, co-written by Prajwal M. Kale and Sagar Manjunatha. Read and study them offline, then use Watch film or Watch teaser to open YouTube in your browser (internet required).",
         note:
           "Reference screenplays remain the work of their respective creators. Inclusion in the library does not grant permission to reproduce or distribute them separately.",
       },
@@ -730,7 +748,7 @@ const articles: Article[] = [
       {
         title: "User manual edition",
         text:
-          "Version 1.0.0 Beta. This manual describes the available writing workflow at the time of this update.",
+          "Version 1.2.1. This manual describes the available writing workflow at the time of this update.",
       },
     ],
   },
